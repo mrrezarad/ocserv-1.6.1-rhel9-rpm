@@ -47,6 +47,34 @@ sudo systemctl enable --now ocserv
 sudo occtl show status
 ```
 
+## What's new in ocserv 1.6.1
+
+Released December 5, 2026. This summary covers the [official 1.6.1 changelog](https://ocserv.openconnect-vpn.net/changelog.html) and the `NEWS` file in the signed source archive.
+
+**Upgrade note for RADIUS administrators.** If a virtual host defines `auth` and needs accounting, set `acct` explicitly inside that virtual host. It no longer inherits the global accounting setting.
+
+### Connection stability and CPU usage
+
+- A DTLS error closes the DTLS channel while the VPN session can continue over TLS.
+- Fixed occasional spikes that drove an `ocserv-worker` process to 80–90% CPU usage.
+- After 15 seconds of UDP silence, receiving a TLS keepalive or DPD probe no longer forces an early switch away from DTLS. The configured `switch-to-tcp-timeout` applies.
+- Enable `listen-mptcp` to accept Multipath TCP. If the kernel lacks support, ocserv logs a warning and uses regular TCP.
+- Listeners respect the configured addresses even when only one IP family is available at startup. GnuTLS handoff to kernel TLS is temporarily disabled pending fixes.
+
+### Configuration and routing
+
+- Fixed a heap overflow when parsing inherited multi-value settings or at least 96 `select-group` entries.
+- Virtual hosts inherit group labels. Local group lists replace inherited lists. Local values also replace global values for repeated options such as routes, DNS, NBNS and HTTP headers.
+- `0.0.0.0/0` again means `default`. Default routes from user files, group files or RADIUS now work with `restrict-user-to-routes` during login.
+- With `expose-iroutes`, routes shared by other clients no longer turn a full tunnel into a split tunnel.
+- The bundled HTTP parser, llhttp, was updated to 9.4.3.
+
+### occtl
+
+- `terminate user` revokes cookies across all security modules. `terminate id` reports failure if revocation fails.
+- Unknown command-line options now return exit status 1. The `--socket-file=FILE` form is supported.
+- JSON output preserves UTF-8 and long strings and remains valid. Location lookups now use only `libmaxminddb`.
+
 ## Source and rebuild
 
 The [source RPM](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.src.rpm) contains the spec, the original project tarball and its detached signature. Upstream documentation and test fixtures inside that tarball are public examples. They are not deployed as live settings.
