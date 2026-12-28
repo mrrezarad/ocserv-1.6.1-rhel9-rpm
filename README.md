@@ -6,6 +6,10 @@ Community packaging of [OpenConnect VPN Server 1.6.1](https://ocserv.openconnect
 
 Tested on AlmaLinux 9.8 and 9.9 (x86_64). RHEL 9 and Rocky Linux 9 are compatibility targets and were not tested directly.
 
+## Why we built this RPM
+
+Unfortunately, the [EPEL 9 package for RHEL 9 and compatible systems](https://packages.fedoraproject.org/pkgs/ocserv/ocserv/epel-9.html) had been on **ocserv 1.4.1** since February 2026. By December, [the ocserv project](https://ocserv.openconnect-vpn.net/download.html) had released **1.6.1**. To make the latest release available on EL9, we adapted the build and packaging for the libraries and tools shipped with EL9 and built this RPM ourselves. The upstream ocserv source code remains unchanged.
+
 ## Install
 
 Use an EL9 x86_64 system with BaseOS, AppStream and [EPEL 9](https://docs.fedoraproject.org/en-US/epel/getting-started/) enabled. Follow the EPEL instructions for your distribution, including CodeReady Builder on RHEL or CRB on compatible distributions.
