@@ -1,8 +1,10 @@
-# ocserv RPM for Enterprise Linux 9
+# ocserv 1.6.1 RPM for RHEL 9, AlmaLinux 9 and Rocky Linux 9
 
 Community packaging of [OpenConnect VPN Server 1.6.1](https://ocserv.openconnect-vpn.net/download.html) for x86_64. Built from the signed upstream release with no patches to the server, worker, occtl or ocpasswd. This is an independent build for RHEL 9 and compatible distributions.
 
-[Download the x86_64 RPM](https://github.com/mrrezarad/ocserv-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.x86_64.rpm) · [Release files and checksums](https://github.com/mrrezarad/ocserv-rpm/releases/tag/v1.6.1-1.el9) · [راهنمای فارسی](README.fa.md)
+[Download the x86_64 RPM](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.x86_64.rpm) · [Release files and checksums](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/tag/v1.6.1-1.el9) · [راهنمای فارسی](README.fa.md)
+
+Tested on AlmaLinux 9.8 and 9.9 (x86_64). RHEL 9 and Rocky Linux 9 are compatibility targets and were not tested directly.
 
 ## Install
 
@@ -11,7 +13,7 @@ Use an EL9 x86_64 system with BaseOS, AppStream and [EPEL 9](https://docs.fedora
 This RPM uses the standard package name `ocserv` and paths under `/usr`. If another build is already installed, review the transaction and back up your files before proceeding. Check the version and paths of any locally built binaries as well. Use a clean test machine first.
 
 ```bash
-base=https://github.com/mrrezarad/ocserv-rpm/releases/download/v1.6.1-1.el9
+base=https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9
 pkg=ocserv-1.6.1-1.el9.x86_64.rpm
 curl -fLO "$base/$pkg" &&
 curl -fLO "$base/SHA256SUMS" &&
@@ -43,7 +45,7 @@ sudo occtl show status
 
 ## Source and rebuild
 
-The [source RPM](https://github.com/mrrezarad/ocserv-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.src.rpm) contains the spec, the original project tarball and its detached signature. Upstream documentation and test fixtures inside that tarball are public examples. They are not deployed as live settings.
+The [source RPM](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.src.rpm) contains the spec, the original project tarball and its detached signature. Upstream documentation and test fixtures inside that tarball are public examples. They are not deployed as live settings.
 
 Verified upstream signing fingerprint: `1F42418905D8206AA754CCDC29EE58B996865171` ([project key information](https://ocserv.openconnect-vpn.net/download.html)).
 

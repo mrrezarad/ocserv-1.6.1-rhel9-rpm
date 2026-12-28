@@ -1,8 +1,10 @@
-# بستهٔ ocserv 1.6.1 برای RHEL 9 و توزیع‌های سازگار
+# بستهٔ ocserv 1.6.1 برای RHEL 9، AlmaLinux 9 و Rocky Linux 9
 
-[دانلود RPM برای x86_64](https://github.com/mrrezarad/ocserv-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.x86_64.rpm) · [فایل‌های انتشار و SHA-256](https://github.com/mrrezarad/ocserv-rpm/releases/tag/v1.6.1-1.el9)
+[دانلود RPM برای x86_64](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9/ocserv-1.6.1-1.el9.x86_64.rpm) · [فایل‌های انتشار و SHA-256](https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/tag/v1.6.1-1.el9)
 
 این بسته حاصل ساخت مستقل از [سورس امضاشدهٔ پروژه](https://ocserv.openconnect-vpn.net/download.html) است. برنامهٔ اصلی، worker، ابزارهای occtl و ocpasswd، بنر و اکانتینگ RADIUS همگی رفتار استاندارد پروژه را دارند.
+
+آزمون‌ها روی AlmaLinux 9.8 و 9.9 انجام شده‌اند. نصب روی RHEL و Rocky Linux مستقیماً آزمایش نشده است.
 
 ## نصب
 
@@ -11,7 +13,7 @@
 نام بسته `ocserv` است و فایل‌های اجرایی در مسیرهای استاندارد سیستم نصب می‌شوند. اگر نسخهٔ دیگری دارید، قبل از نصب از تنظیمات نسخهٔ پشتیبان بگیرید و فهرست تغییرات DNF را بخوانید.
 
 ```bash
-base=https://github.com/mrrezarad/ocserv-rpm/releases/download/v1.6.1-1.el9
+base=https://github.com/mrrezarad/ocserv-1.6.1-rhel9-rpm/releases/download/v1.6.1-1.el9
 pkg=ocserv-1.6.1-1.el9.x86_64.rpm
 curl -fLO "$base/$pkg" &&
 curl -fLO "$base/SHA256SUMS" &&
